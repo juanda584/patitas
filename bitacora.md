@@ -59,3 +59,45 @@ agregar al final se usa la referencia `cola` para enlazar el nuevo nodo sin
 recorrer la lista. Por eso ambas inserciones son O(1). En cambio, recorrer y
 convertir a arreglo visitan los `n` nodos y son O(n).
 
+## Búsqueda, inserción y eliminación
+
+### Eliminar la cabeza
+
+```text
+Antes:  cabeza -> [A] -> [B] -> [C] -> null
+Eliminar A
+Después: cabeza --------> [B] -> [C] -> null
+                         cola ------------^
+```
+
+La cabeza pasa a ser el nodo siguiente. Si la lista tenía un solo nodo,
+también se actualiza `cola` a `null`.
+
+### Eliminar un nodo intermedio
+
+```text
+Antes:  [A] -> [B] -> [C] -> null
+Eliminar B
+Después: [A] --------> [C] -> null
+```
+
+Se conserva una referencia al nodo anterior para enlazarlo directamente con
+el nodo siguiente y evitar que la cadena quede cortada.
+
+### Eliminar la cola
+
+```text
+Antes:  [A] -> [B] -> [C] -> null
+                             ^ cola
+Eliminar C
+Después: [A] -> [B] -> null
+                   ^ cola
+```
+
+En una lista simplemente enlazada hay que recorrer desde `cabeza` hasta
+encontrar el nodo anterior a la cola. Por eso eliminar la cola cuesta O(n),
+aunque la lista tenga una referencia directa a `cola`. La búsqueda,
+`insertarDespues` y `eliminar` también son O(n) en el peor caso porque pueden
+necesitar recorrer todos los nodos. El cambio de enlaces una vez encontrado
+el nodo es O(1).
+

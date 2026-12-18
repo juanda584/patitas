@@ -34,3 +34,6 @@ nodo y muestra que el recorrido queda detenido en la primera atención.
 `agregarAlInicio` y `agregarAlFinal` funcionan en tiempo constante, O(1).
 `recorrer` y `aArreglo` visitan todos los nodos, por lo que funcionan en O(n).
 
+También incluye `buscar`, `insertarDespues` y `eliminar`, todas operaciones
+que pueden recorrer la lista y tienen complejidad O(n) en el peor caso.
+
